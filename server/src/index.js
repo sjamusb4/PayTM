@@ -1,0 +1,24 @@
+import "dotenv/config";
+import express from "express";
+import connectDB from "./config/connectDB.js";
+import { userRouter } from "./routes/user.route.js";
+
+const app = express();
+const PORT = process.env.PORT || 3001;
+
+connectDB();
+
+// middlewares
+app.use(express.json());
+
+//routes
+app.use("/api/user", userRouter);
+
+app.get("/", (req, res) => {
+  res.status(200).json({
+    message: "All OK",
+  });
+});
+app.listen(PORT, () => {
+  console.log(`Server is running on http://localhost:${PORT}`);
+});
