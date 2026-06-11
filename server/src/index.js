@@ -2,6 +2,7 @@ import "dotenv/config";
 import express from "express";
 import connectDB from "./config/connectDB.js";
 import { userRouter } from "./routes/user.route.js";
+import { accountRouter } from "./routes/account.route.js";
 
 const app = express();
 const PORT = process.env.PORT || 3001;
@@ -13,7 +14,7 @@ app.use(express.json());
 
 //routes
 app.use("/api/user", userRouter);
-
+app.use("/api/account", accountRouter);
 app.get("/", (req, res) => {
   res.status(200).json({
     message: "All OK",
